@@ -21,6 +21,11 @@ public class TurretController : MonoBehaviour
 
     private bool IsMuzzlePointAligned()
     {        
+        if (targetDrone == null)
+        {
+            return false;
+        }
+        
         Vector3 direction = targetDrone.position - muzzlePoint.position;
         float angle = Vector3.Angle(muzzlePoint.forward, direction);
 
@@ -65,6 +70,6 @@ public class TurretController : MonoBehaviour
     public void SetTarget(Transform target)
     {
         targetDrone = target;
-    }   
+    }
 
 }

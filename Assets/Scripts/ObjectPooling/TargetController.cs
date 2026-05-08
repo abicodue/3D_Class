@@ -4,6 +4,8 @@ public class TargetController : MonoBehaviour
 {
     [SerializeField]
     private float moveSpeed = 3f;
+    [SerializeField]
+    private TurretController turretController;
     
     private Transform target;
 
@@ -28,6 +30,18 @@ public class TargetController : MonoBehaviour
     public void Hit()
     {
         gameObject.SetActive(false);
+
+        if (turretController != null)
+        {
+            Debug.Log("target cleared");
+            turretController.ClearTarget(transform);
+        }     
+        
+    }
+
+    public void SetTurretController(TurretController turretController)
+    {
+        this.turretController = turretController;
     }
 
 }

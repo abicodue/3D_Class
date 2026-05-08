@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class TargetSpawner : MonoBehaviour
@@ -16,8 +18,15 @@ public class TargetSpawner : MonoBehaviour
     private PitchPivot pitchPivot;
     [SerializeField]
     private Transform targetRoot;
+    [SerializeField]
+    private Material tempMaterial;
+    [SerializeField]
+    private float effectTime = 0.4f;
+
+    private WaitForSeconds waitForSeconds;
 
     private float lastSpawnTime = -999f;
+
 
     private void SpawnTarget()
     {
@@ -39,17 +48,36 @@ public class TargetSpawner : MonoBehaviour
 
         TargetController targetController = target.GetComponent<TargetController>();
         targetController.SetTarget(targetRoot);
+        targetController.SetTurretController(turret);
 
         turret.SetTarget(target.transform);
         yawPivot.SetTarget(target.transform);
         pitchPivot.SetTarget(target.transform);
 
+        StartCoroutine(SpawnTargetRoutine(target));
 
+    }
+
+    private void Start()
+    {
+        waitForSeconds = new WaitForSeconds(effectTime);
     }
 
     private void Update()
     {
         SpawnTarget();
+    }
+
+    private IEnumerator SpawnTargetRoutine(GameObject target)
+    {
+        MeshRenderer meshRenderer = target.GetComponent<MeshRenderer>();
+
+        Material originalMaterial = meshRenderer.material;
+        meshRenderer.material = tempMaterial;
+
+        yield return waitForSeconds;
+
+        meshRenderer.material = originalMaterial;
     }
 
 }

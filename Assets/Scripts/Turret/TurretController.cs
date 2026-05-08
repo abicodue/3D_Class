@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class TurretController : MonoBehaviour
@@ -16,6 +17,14 @@ public class TurretController : MonoBehaviour
     private float projectileLifeTime = 3f;
     [SerializeField]
     private GameObject projectilePrefab;
+    [SerializeField]
+    private Transform pitchPivot;
+    [SerializeField]
+    private float recoilBackTime = 0.2f;
+    [SerializeField]
+    private float recoilReturnTime = 0.2f;
+    [SerializeField]
+    private float recoilDistance = 1.5f;
 
     private float lastFireTime= -999f;
 
@@ -60,6 +69,8 @@ public class TurretController : MonoBehaviour
         {
             projectile.Init(projectileSpeed, projectileLifeTime);
         }
+
+        StartCoroutine(FireRoutine());
     }
 
     private void Update()
@@ -72,4 +83,47 @@ public class TurretController : MonoBehaviour
         targetDrone = target;
     }
 
+    public void ClearTarget(Transform target)
+    {
+        if (targetDrone == target)
+        {
+            targetDrone = null;
+        }
+    }
+
+    private IEnumerator FireRoutine()
+    {
+        Vector3 start = pitchPivot.localPosition;
+        Vector3 target = start;
+        target.z -= recoilDistance;
+
+        float elapsed = 0f;
+
+        while (elapsed < recoilBackTime)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = elapsed / recoilBackTime;
+            pitchPivot.localPosition = Vector3.Lerp(start, target, t);
+
+            yield return null;
+        }
+
+        pitchPivot.localPosition = target;
+
+        elapsed = 0f;
+
+        while (elapsed < recoilReturnTime)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = elapsed / recoilReturnTime;
+            pitchPivot.localPosition = Vector3.Lerp(target, start, t);
+
+            yield return null;
+        }
+
+        pitchPivot.localPosition = start;
+        
+    } 
 }

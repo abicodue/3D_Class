@@ -817,6 +817,8 @@ MonoBehaviour:
   yawPivot: {fileID: 1093001017}
   pitchPivot: {fileID: 1673677417}
   targetRoot: {fileID: 2019622218}
+  tempMaterial: {fileID: 2100000, guid: 60669a71640ce884091040f0733a062a, type: 2}
+  effectTime: 0.4
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1164,6 +1166,10 @@ MonoBehaviour:
   projectileSpeed: 50
   projectileLifeTime: 3
   projectilePrefab: {fileID: 307913041176925943, guid: 1c64b7682f369484d9340d26e60910f6, type: 3}
+  pitchPivot: {fileID: 1673677416}
+  recoilBackTime: 0.2
+  recoilReturnTime: 0.2
+  recoilDistance: 1.5
 --- !u!1 &2031415843
 GameObject:
   m_ObjectHideFlags: 0
